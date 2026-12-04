@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import connection from './config/db.js'; 
 import authRoute from './routes/auth.route.js';
+import hebergementRoute from './routes/hebergement.route.js';
 
 // Charge .env 
 dotenv.config();
@@ -11,6 +12,7 @@ const app = express();
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 app.use("/auth", authRoute);
+app.use("/hebergements", hebergementRoute);
 
 
 app.get('/', (req, res) => {
