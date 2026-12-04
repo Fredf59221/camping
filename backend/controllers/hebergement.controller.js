@@ -1,4 +1,5 @@
 import hebergementModel from "../models/hebergement.model.js";
+
 async function getAll(req, res) {
     try {
         const hebergements = await hebergementModel.getAll();
