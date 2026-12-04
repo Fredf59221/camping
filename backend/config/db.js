@@ -11,7 +11,9 @@ const connection = await mysql.createConnection({
     password: process.env.DB_PASSWORD, 
     port: process.env.DB_PORT,         
     database: process.env.DB_NAME, 
-    allowPublicKeyRetrieval: true
+    allowPublicKeyRetrieval: true,
+    dateStrings: true,
+    decimalNumbers: true
          
 })
 

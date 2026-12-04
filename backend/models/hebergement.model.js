@@ -5,7 +5,15 @@ async function getAll() {
     return rows;
 }
 async function getById(id) {
-    const [rows] = await Db.query("SELECT * FROM hebergement WHERE id_hebergement =?", [id]);
+    const [rows] = await Db.query(`SELECT hebergement.*,
+       logement.nb_chambre, logement.nb_douche, logement.nb_wc,
+       logement.climatisation, logement.tv, logement.surface_habitable,
+       emplacement.electricite, emplacement.point_eau,
+       emplacement.vidange_cc, emplacement.surface_terrain
+FROM hebergement
+LEFT JOIN logement ON logement.id_hebergement = hebergement.id_hebergement
+LEFT JOIN emplacement ON emplacement.id_hebergement = hebergement.id_hebergement
+WHERE hebergement.id_hebergement = ?`, [id]);
     return rows[0];
 }
 async function getPhotos(id) {
