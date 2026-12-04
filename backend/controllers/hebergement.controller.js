@@ -18,6 +18,10 @@ async function getById(req, res) {
         if (!hebergement){
             return res.status(404).json({ error: "hébergement introuvable"});
         }
+        const photos = await hebergementModel.getPhotos(id);
+        hebergement.photos = photos;
+        const tarifs = await hebergementModel.getTarifs(id);
+        hebergement.tarifs = tarifs;
         res.status(200).json(hebergement);
 
     } catch (error) {
