@@ -53,6 +53,10 @@ VALUES
 INSERT INTO reservation (debut_sejour, fin_sejour, nb_personne, animal_compagnie, date_reservation, prix_sejour, id_hebergement, id_compte)
 VALUES ('2027-07-10', '2027-07-15', 4, FALSE, NOW(), 550, 2, 1);
 
+-- AVIS
+INSERT INTO avis (note, commentaire, date_avis, est_valide, id_reservation)
+VALUES (4, 'sejour agreable', '2027-07-16', TRUE, 1);
+
 
 
 

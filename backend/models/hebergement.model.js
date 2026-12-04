@@ -24,7 +24,14 @@ async function getTarifs(id) {
     const [rows] = await Db.query("SELECT saison.nom, saison.date_debut, saison.date_fin, coute.prix FROM coute JOIN saison ON coute.id_saison = saison.id_saison WHERE coute.id_hebergement = ?", [id]);
     return rows;
 }
-
+async function getAvis(id) {
+    const[rows] = await Db.query(`SELECT avis.note, avis.commentaire, avis.date_avis
+FROM avis
+JOIN reservation ON avis.id_reservation = reservation.id_reservation
+WHERE reservation.id_hebergement = ?
+AND avis.est_valide = TRUE`, [id]);
+return rows;
+}
 
 
 
@@ -33,5 +40,6 @@ export default {
     getAll,
     getById,
     getPhotos, 
-    getTarifs
+    getTarifs,
+    getAvis
 }
