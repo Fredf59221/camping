@@ -1,0 +1,63 @@
+header {
+  --header-background: var(--couleur-beige-sable);
+  --header-foreground: var(--couleur-vert-foret);
+
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: 10;
+  box-sizing: border-box;
+  width: calc(100% - 100px);
+  min-height: 78px;
+  transform: translateX(-50%);
+  border-radius: 0.5rem;
+  background-color: var(--header-background);
+}
+
+header.site-header--sombre {
+  --header-background: var(--couleur-vert-foret);
+  --header-foreground: var(--couleur-beige-sable);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+img {
+  padding: 10px 0 10px 30px;
+}
+
+header nav a {
+  text-decoration: none;
+  color: var(--header-foreground);
+  font-size: var(--taille-texte);
+  font-family: var(--police-texte);
+  white-space: nowrap;
+}
+header nav a:hover{
+    font-weight: bold;
+}
+
+
+header.site-header--sombre .header-logo img {
+  filter: brightness(0) invert(1);
+}
+
+header.site-header--sombre .Btn-Header .btnClassique {
+  background-color: var(--couleur-beige-sable);
+  color: var(--couleur-vert-foret);
+}
+
+header.site-header--sombre .Btn-Header .btnClassique:hover {
+  background-color: var(--couleur-bleu-ciel);
+}
+
+.Btn-Header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 20px;
+  margin-right: 20px;
+}
+
