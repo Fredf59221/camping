@@ -4,6 +4,8 @@ import cors from 'cors';
 import connection from './config/db.js'; 
 import authRoute from './routes/auth.route.js';
 import hebergementRoute from './routes/hebergement.route.js';
+import checkToken from './middlewares/auth.middleware.js';
+import isAdmin from './middlewares/admin.middleware.js';
 
 // Charge .env 
 dotenv.config();
@@ -21,6 +23,8 @@ app.get('/', (req, res) => {
 app.get('/test-bdd', async (req, res) => {
     const [rows] = await connection.query('SELECT nom FROM hebergement');
     res.json(rows);
+});app.get('/test-admin', checkToken, isAdmin, (req, res) => {
+    res.json({ message: "Bienvenue dans l'espace admin", user: req.user });
 });
 
 app.listen(process.env.SERVER_PORT, () => {
