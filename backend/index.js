@@ -6,6 +6,8 @@ import authRoute from './routes/auth.route.js';
 import hebergementRoute from './routes/hebergement.route.js';
 import checkToken from './middlewares/auth.middleware.js';
 import isAdmin from './middlewares/admin.middleware.js';
+import reservationRoute from './routes/reservation.route.js';
+
 
 // Charge .env 
 dotenv.config();
@@ -15,6 +17,8 @@ app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 app.use("/auth", authRoute);
 app.use("/hebergements", hebergementRoute);
+app.use("/reservations", reservationRoute);
+
 
 
 app.get('/', (req, res) => {
