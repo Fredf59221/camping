@@ -62,6 +62,17 @@ async function getMine(req, res) {
         
     }
 }
+async function getAll(req, res) {
+    try {const reservations = await reservationModel.getAll();
+        res.status(200).json(reservations);
+        
+        
+    } catch (error) {
+        console.log(error);
+       res.status(500).json({error: "Erreur lors de la recuperation des reservations"});
+    }
+    
+}
 
 
 
@@ -69,5 +80,6 @@ async function getMine(req, res) {
 
 export default {
     create,
-    getMine
+    getMine,
+    getAll
  };

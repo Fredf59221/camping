@@ -35,8 +35,12 @@ async function getByCompte(id_compte) {
         FROM reservation
         WHERE id_compte = ?`,[id_compte]);
         return rows;
-    
-
+}
+async function getAll() {
+    const[rows] = await Db.query(`
+        SELECT *
+        FROM reservation`);
+        return rows;
 }
 
 
@@ -49,5 +53,6 @@ export default {
     findChevauchement,
     getPrixNuit,
     insert,
-    getByCompte
+    getByCompte,
+    getAll
 }
