@@ -4,5 +4,6 @@ import checkToken from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 router.post('/', checkToken, reservationController.create);
+router.get('/mes', checkToken, reservationController.getMine);
 
 export default router;

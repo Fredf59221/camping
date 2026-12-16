@@ -29,8 +29,25 @@ async function insert(reservation) {
         reservation.prix_sejour, reservation.id_hebergement, reservation.id_compte]);
     return inserted;
 }
+async function getByCompte(id_compte) {
+    const [rows] = await Db.query(`
+        SELECT * 
+        FROM reservation
+        WHERE id_compte = ?`,[id_compte]);
+        return rows;
+    
+
+}
+
+
+
+
+
+
+
 export default {
     findChevauchement,
     getPrixNuit,
-    insert
+    insert,
+    getByCompte
 }

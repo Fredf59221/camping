@@ -51,5 +51,23 @@ async function create(req, res) {
     }
 
 }
+async function getMine(req, res) {
+    const id_compte = req.user.id_compte;
+    try {const reservations = await reservationModel.getByCompte(id_compte);
+        res.status(200).json(reservations);
+        
+    } catch (error) {
+        console.log(error);
+            res.status(500).json({error: "Erreur lors de la récupération des réservations"});
+        
+    }
+}
 
-export default { create };
+
+
+
+
+export default {
+    create,
+    getMine
+ };
