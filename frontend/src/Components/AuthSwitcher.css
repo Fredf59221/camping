@@ -1,0 +1,75 @@
+.auth-switcher {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: initial;
+  width: min(100%, 27rem);
+  margin: 2rem auto 0;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  background-color: var(--couleur-blanc);
+}
+
+.auth-switcher__indicator {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 0.5rem;
+  background-color: var(--couleur-beige-sable);
+  animation: auth-switcher-slide-to-login 250ms ease both;
+}
+
+.auth-switcher--register .auth-switcher__indicator {
+  transform: translateX(100%);
+  animation-name: auth-switcher-slide-to-register;
+}
+
+@keyframes auth-switcher-slide-to-login {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes auth-switcher-slide-to-register {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.auth-switcher a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--couleur-vert-foret);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.auth-switcher a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.auth-switcher + .auth-form {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-switcher__indicator {
+    animation: none;
+  }
+}

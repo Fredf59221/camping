@@ -1,0 +1,30 @@
+import axios from 'axios'
+import { jwtDecode } from 'jwt-decode'
+import { API_URL } from './url'
+
+function login(user) {
+    return axios.post(API_URL + "auth/login", user)
+}
+
+function register(user) {
+    return axios.post(API_URL + "auth/register", user)
+}
+
+function isConnected() {
+    const token = window.localStorage.getItem("token");
+    if (token) {
+        const decoded = jwtDecode(token);
+        if (decoded.exp > Date.now() / 1000) {
+            axios.defaults.headers.common["Authorization"] = "Bearer " + token;
+            return true
+        }
+    }
+    axios.defaults.headers.common["Authorization"] = ""
+    return false;
+}
+
+export default {
+    login,
+    register,
+    isConnected
+}
