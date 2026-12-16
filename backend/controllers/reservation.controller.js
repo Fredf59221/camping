@@ -73,6 +73,20 @@ async function getAll(req, res) {
     }
     
 }
+async function confirm(req, res) {
+    const id_reservation = req.params.id;
+    try {const result = await reservationModel.confirm(id_reservation);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({error: "Reservation introuvable"});
+        }
+        res.status(200).json({message: "reservation confirmee"});
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({error: "Erreur lors de la confirmation de la reservation"});
+        
+    }
+    
+}
 
 
 
@@ -81,5 +95,6 @@ async function getAll(req, res) {
 export default {
     create,
     getMine,
-    getAll
+    getAll,
+    confirm
  };

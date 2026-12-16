@@ -42,6 +42,14 @@ async function getAll() {
         FROM reservation`);
         return rows;
 }
+async function confirm(id_reservation) {
+    const [result] = await Db.query(`
+        UPDATE reservation
+        SET etat_reservation = 'confirmee'
+        WHERE id_reservation = ?`,[id_reservation]);
+        return result;
+    
+}
 
 
 
@@ -54,5 +62,6 @@ export default {
     getPrixNuit,
     insert,
     getByCompte,
-    getAll
+    getAll,
+    confirm
 }
