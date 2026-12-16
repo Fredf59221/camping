@@ -1,111 +1,84 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --couleur-vert-foret: #2E8B57;
+  --couleur-beige-sable: #F5F5DC;
+  --couleur-bleu-ciel: #87CEEB;
+  --couleur-blanc: #FFFFFF;
+  --couleur-gris-clair: #D3D3D3;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --couleur-principale: var(--couleur-vert-foret);
+  --couleur-fond-section: var(--couleur-beige-sable);
+  --couleur-interaction-hover: var(--couleur-bleu-ciel);
+  --couleur-texte-fond-sombre: var(--couleur-blanc);
+  --couleur-arriere-plan-secondaire: var(--couleur-gris-clair);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --police-titres: "Montserrat", sans-serif;
+  --police-texte: "Open Sans", sans-serif;
+  --taille-gros-titre: clamp(2rem, 3.9vw, 3.5rem);
+  --taille-titre: clamp(1.5rem, 1.95vw, 1.75rem);
+  --taille-sous-titre: clamp(1.125rem, 1.53vw, 1.375rem);
+  --taille-texte: 16px;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --rayon-bouton: 8px;
+  --transition-interactive: 0.3s;
 }
 
 body {
-  margin: 0;
+  background-color: var(--couleur-beige-sable);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  font-weight: var(--graisse-texte);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.btnClassique {
+  background-color: var(--couleur-vert-foret);
+  color: var(--couleur-blanc);
+  border-radius: var(--rayon-bouton);
+  padding:10px;
+  border:0;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.btnClassique:hover {
+  background-color: var(--couleur-interaction-hover);
+  transition: background-color var(--transition-interactive);
+}
+
+.btnMain {
+  background-color: var(--couleur-beige-sable);
+  color: var(--couleur-vert-foret);
+  border-radius: var(--rayon-bouton);
+  border: 1px solid var(--couleur-vert-foret);
+  padding: clamp(0.75rem, 1.04vw, 0.9375rem) clamp(1rem, 1.39vw, 1.25rem);
+  font-size: var(--taille-sous-titre);
+  font-family: Montserrat, semibold;
+}
+
+.btnMain:hover {
+  background-color: var(--couleur-vert-foret);
+  color: var(--couleur-beige-sable);
+  transition: background-color var(--transition-interactive);
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+    letter-spacing: 5%;
+    font-family: "Montserrat", bold;
+    color: var(--couleur-vert-foret);
+    font-size: var(--taille-gros-titre);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.sous-titre {
+    font-family: "Montserrat", semibold;
+    font-size: var(--taille-sous-titre);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.beige {
+  color: var(--couleur-beige-sable);
 }
+
+.blanc {
+  color: var(--couleur-blanc);
+}
+
+.vert {
+  color: var(--couleur-vert-foret);
+}
+
