@@ -87,14 +87,26 @@ async function confirm(req, res) {
     }
     
 }
-
-
-
-
+async function annul(req, res) {
+    const id_reservation = req.params.id;
+    const id_compte = req.user.id_compte;
+    try {const result = await reservationModel.annul(id_reservation, id_compte);
+        if (result.affectedRows ===0) {
+            return res.status(404).json({error: "Réservation introuvable"});
+        }
+        res.status(200).json({message: "Réservation annulée"});
+        
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({error: "Erreur lors de l'annulation de la réservation"});
+    }
+    
+}
 
 export default {
     create,
     getMine,
     getAll,
-    confirm
+    confirm,
+    annul
  };

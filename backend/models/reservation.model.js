@@ -50,12 +50,15 @@ async function confirm(id_reservation) {
         return result;
     
 }
-
-
-
-
-
-
+async function annul(id_reservation, id_compte) {
+    const [result] = await Db.query(`
+        UPDATE reservation
+        SET etat_reservation = 'annulee'
+        WHERE id_reservation = ?
+        AND id_compte = ?`,[id_reservation, id_compte]);
+        return result;
+    
+}
 
 export default {
     findChevauchement,
@@ -63,5 +66,6 @@ export default {
     insert,
     getByCompte,
     getAll,
-    confirm
+    confirm,
+    annul
 }

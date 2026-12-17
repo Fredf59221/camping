@@ -9,5 +9,6 @@ router.post('/', checkToken, reservationController.create);
 router.get('/mes', checkToken, reservationController.getMine);
 router.get('/', checkToken, isAdmin, reservationController.getAll);
 router.put('/:id/confirmer', checkToken, isAdmin, reservationController.confirm);
+router.put('/:id/annuler', checkToken, reservationController.annul);
 
 export default router;
