@@ -59,6 +59,14 @@ async function annul(id_reservation, id_compte) {
         return result;
     
 }
+async function getByIdAndCompte(id_reservation, id_compte) {
+    const [rows] = await Db.query(`
+        SELECT *
+        FROM reservation
+        WHERE id_reservation = ?
+        AND id_compte = ?`,[id_reservation, id_compte]);
+        return rows[0];
+}
 
 export default {
     findChevauchement,
@@ -67,5 +75,6 @@ export default {
     getByCompte,
     getAll,
     confirm,
-    annul
+    annul,
+    getByIdAndCompte
 }

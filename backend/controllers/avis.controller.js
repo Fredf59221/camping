@@ -1,0 +1,35 @@
+import avisModel from '../models/avis.model.js';
+import reservationModel from '../models/reservation.model.js';
+
+async function create(req, res) {
+    const note = req.body.note;
+    const commentaire = req.body.commentaire;
+    const id_reservation = req.body.id_reservation;
+    const id_compte = req.user.id_compte;
+    if (!note || !commentaire || !id_reservation) {
+        return res.status(400).json({error: "Champs manquant"});
+    }
+    if(note < 1 || note > 5) {
+         return res.status(400).json({error: "Note invalide"});
+    }
+    
+    try {const reservation = await reservationModel.getByIdAndCompte(id_reservation, id_compte);
+        if(!reservation) {
+            return res.status(404).json({error: "Aucune réservation trouvée"});
+        }
+        const avisExistant = await avisModel.getByReservation(id_reservation);
+        if(avisExistant) {
+            return res.status(409).json({error: "Avis déjà déposé"});
+        }
+        const result = await avisModel.insert({ note, commentaire, id_reservation });
+        res.status(201).json({ message: "Avis enregistré, en attente de validation", id: result.insertId });
+    } catch (error) {
+        console.log(error);
+         res.status(500).json({error: "Erreur lors de l'enregistrement de l'avis"});
+    }
+}
+
+
+export default {
+    create
+}

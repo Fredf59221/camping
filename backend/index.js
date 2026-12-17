@@ -7,6 +7,7 @@ import hebergementRoute from './routes/hebergement.route.js';
 import checkToken from './middlewares/auth.middleware.js';
 import isAdmin from './middlewares/admin.middleware.js';
 import reservationRoute from './routes/reservation.route.js';
+import avisRoute from './routes/avis.route.js';
 
 
 // Charge .env 
@@ -18,7 +19,7 @@ app.use(express.json());
 app.use("/auth", authRoute);
 app.use("/hebergements", hebergementRoute);
 app.use("/reservations", reservationRoute);
-
+app.use("/avis", avisRoute);
 
 
 app.get('/', (req, res) => {
