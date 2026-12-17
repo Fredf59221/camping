@@ -28,8 +28,25 @@ async function create(req, res) {
          res.status(500).json({error: "Erreur lors de l'enregistrement de l'avis"});
     }
 }
+async function valider(req, res) {
+    const id_avis = req.params.id;
+    try {const result = await avisModel.valider(id_avis);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({error: "Avis introuvable"});
+        }
+        res.status(200).json({message: "Avis validé"});
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({error: "Erreur lors de la validation de l'avis"});
+    }
+
+    
+}
 
 
 export default {
-    create
+    create,
+    valider
 }
+
+

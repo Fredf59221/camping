@@ -17,8 +17,19 @@ async function getByReservation(id_reservation) {
         return rows[0];
     
 }
+async function valider(id_avis) {
+    const [result] = await Db.query(`
+        UPDATE avis
+        SET est_valide = TRUE
+        WHERE id_avis = ?`,[id_avis]);
+        return result;
+    
+}
 
 export default {
     insert,
-    getByReservation
+    getByReservation,
+    valider
 }
+
+
