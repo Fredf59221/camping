@@ -1,0 +1,73 @@
+.hebergement-detail {
+    width: min(100% - 2rem, 70rem);
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+}
+
+.hebergement-detail__retour {
+    display: inline-block;
+    margin: 1rem 0 1.5rem;
+    color: var(--couleur-vert-foret);
+    text-decoration: none;
+}
+
+.hebergement-detail__retour:hover,
+.hebergement-detail__retour:focus-visible {
+    text-decoration: underline;
+}
+
+.hebergement-detail__entete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.hebergement-detail__entete h1 {
+    margin: 0 0 1rem;
+}
+
+.hebergement-detail__entete p {
+    color: var(--couleur-vert-foret);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.hebergement-detail__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.hebergement-detail__photos img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border-radius: 0.25rem;
+    object-fit: cover;
+}
+
+.hebergement-detail section {
+    margin-top: 1.5rem;
+}
+
+.hebergement-detail section h2 {
+    margin-bottom: 0.75rem;
+}
+
+.hebergement-detail__caracteristiques {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    padding-left: 1.25rem;
+}
+
+@media (max-width: 560px) {
+    .hebergement-detail__entete {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+    }
+}

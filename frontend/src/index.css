@@ -4,6 +4,7 @@
   --couleur-bleu-ciel: #87CEEB;
   --couleur-blanc: #FFFFFF;
   --couleur-gris-clair: #D3D3D3;
+  --couleur-noir: #1e1e1e;
 
   --couleur-principale: var(--couleur-vert-foret);
   --couleur-fond-section: var(--couleur-beige-sable);
@@ -58,12 +59,25 @@ body {
   transition: background-color var(--transition-interactive);
 }
 
+.lien-sombre {
+  color: var(--couleur-noir);
+  text-decoration: none;
+  font-family: var(--police-texte);
+}
+
 h1 {
     letter-spacing: 5%;
     font-family: "Montserrat", bold;
     color: var(--couleur-vert-foret);
     font-size: var(--taille-gros-titre);
 }
+
+h2 {
+    font-family: "Montserrat", bold;
+    color: var(--couleur-vert-foret);
+    font-size: var(--taille-titre);
+}
+
 
 .sous-titre {
     font-family: "Montserrat", semibold;
@@ -80,5 +94,11 @@ h1 {
 
 .vert {
   color: var(--couleur-vert-foret);
+}
+
+.titre-lien {
+  display: flex;
+  gap: 775px;
+
 }
 
