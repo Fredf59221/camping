@@ -70,5 +70,12 @@ VALUES
 ('Sauna', 20, 'Séance de sauna pour se détendre et éliminer la fatigue, serviettes fournies.',2);
 
 
-
+UPDATE activite SET image = 'velo.jpg' WHERE id_activite = 1;
+UPDATE activite SET image = 'piscine.jpg' WHERE id_activite = 2;
+UPDATE activite SET image = 'etoiles.jpg' WHERE id_activite = 3;
+UPDATE activite SET image = 'yoga.jpg' WHERE id_activite = 4;
+UPDATE activite SET image = 'spa.jpg' WHERE id_activite = 5;
+UPDATE activite SET image = 'canoe.jpg' WHERE id_activite = 6;
+UPDATE activite SET image = 'tir-arc.jpg' WHERE id_activite = 7;
+UPDATE activite SET image = 'sauna.jpg' WHERE id_activite = 8;
 

@@ -59,6 +59,8 @@ CREATE TABLE activite(
    prix_personne DECIMAL(19,4) NOT NULL,
    description VARCHAR(1000) NOT NULL,
    nb_maxi_participants INT NOT NULL,
+   image VARCHAR(250),
+
    PRIMARY KEY(id_activite),
    UNIQUE(nom)
 );
