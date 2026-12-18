@@ -106,6 +106,22 @@ const RegisterPage = () => {
                                 </div>
 
                                 <div className="mb-3">
+                                    <label htmlFor="register-phone" className="form-label">
+                                        Numéro de téléphone
+                                    </label>
+                                    <input
+                                        id="register-phone"
+                                        className="form-control"
+                                        type="tel"
+                                        name="phone"
+                                        autoComplete="tel"
+                                        value={user.phone}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="mb-3">
                                     <label htmlFor="register-password" className="form-label">
                                         Mot de passe
                                     </label>
