@@ -3,10 +3,10 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { useState } from 'react'
 import AuthContext from './Contexts/AuthContext'
 import HomePage from './Pages/HomePage'
+import HebergementDetailPage from './Pages/HebergementDetailPage'
 import LoginPage from './Pages/LoginPage'
 import RegisterPage from './Pages/RegisterPage'
 import authService from './Services/authServices'
-import Header from './Components/Header'
 import './App.css'
 
 const token = window.localStorage.getItem('token')
@@ -22,6 +22,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<HomePage />} />
+          <Route path='/hebergements/:id' element={<HebergementDetailPage />} />
           <Route path='/login' element={<LoginPage />} />
           <Route path='/register' element={<RegisterPage />} />
         </Routes>

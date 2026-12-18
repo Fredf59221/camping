@@ -56,6 +56,332 @@
     align-items: center;
 }
 
+.home-hebergements {
+    box-sizing: border-box;
+    width: min(100%, 84rem);
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 5vw, 3rem);
+}
+
+.home-hebergements__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 3vw, 2.75rem);
+}
+
+.hebergements-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+.hebergements-cartes__message {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hebergements-cartes {
+        grid-template-columns: 1fr;
+        width: min(100%, 32rem);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-hebergements__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+#activites-section {
+    box-sizing: border-box;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 3rem);
+    background:
+        linear-gradient(rgb(20 91 54 / 82%), rgb(20 91 54 / 82%)),
+        url("../../Ressources/Images/Camping - ActivitéBackground.png") center / cover no-repeat;
+    color: var(--couleur-beige-sable);
+}
+
+.activites-section__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    width: min(100%, 84rem);
+    margin: 0 auto;
+}
+
+.activites-section__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.activites-section__content h2 {
+    max-width: 20ch;
+    margin: 0;
+    color: var(--couleur-beige-sable);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    line-height: 1.15;
+}
+
+.activites-section__content p {
+    max-width: 38rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.activites-section__cta {
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
+}
+
+.activites-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+.activites-message {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.activite-card {
+    position: relative;
+    display: block;
+    height: clamp(14rem, 24vw, 18rem);
+    overflow: hidden;
+    border-radius: 0.5rem;
+    color: var(--couleur-blanc);
+    text-decoration: none;
+    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 20%);
+}
+
+.activite-card:nth-child(2) {
+    transform: translateY(1.25rem);
+}
+
+.activite-card::after {
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+    content: "";
+}
+
+.activite-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.activite-card__caption {
+    position: absolute;
+    z-index: 1;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    line-height: 1.3;
+}
+
+.activite-card__caption strong {
+    font-weight: 600;
+}
+
+.activite-card__caption small {
+    font-size: 0.75rem;
+}
+
+.activite-card:hover img,
+.activite-card:focus-visible img {
+    transform: scale(1.04);
+}
+
+.activite-card:focus-visible {
+    outline: 3px solid var(--couleur-beige-sable);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .activites-section__inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .activite-card:nth-child(2) {
+        transform: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .activites-cartes {
+        grid-template-columns: 1fr;
+    }
+
+    .activite-card {
+        height: 16rem;
+    }
+}
+
+#avis-section {
+    box-sizing: border-box;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 3rem);
+    background-color: var(--couleur-beige-sable);
+}
+
+.avis-section__inner {
+    width: min(100%, 84rem);
+    margin: 0 auto;
+}
+
+.avis-section__inner h2 {
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--couleur-vert-foret);
+    font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+}
+
+.avis-section__carousel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.avis-section__commande {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--couleur-vert-foret);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.avis-section__commande:focus-visible {
+    outline: 2px solid var(--couleur-vert-foret);
+    outline-offset: 4px;
+}
+
+.avis-section__liste {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.avis-section__liste::-webkit-scrollbar {
+    display: none;
+}
+
+.avis-section__message {
+    margin: 0;
+}
+
+.avis-card {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 calc((100% - 3rem) / 3);
+    flex-direction: column;
+    min-height: 12rem;
+    padding: 1rem;
+    scroll-snap-align: start;
+    border: 1px solid rgb(30 30 30 / 10%);
+    border-radius: 0.4rem;
+    background-color: var(--couleur-blanc);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 15%);
+}
+
+.avis-card__entete {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.avis-card__avatar {
+    display: grid;
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--couleur-beige-sable);
+    color: var(--couleur-vert-foret);
+    font-weight: 700;
+}
+
+.avis-card__client,
+.avis-card__date {
+    margin: 0;
+}
+
+.avis-card__client {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.avis-card__date {
+    color: #777;
+    font-size: 0.7rem;
+}
+
+.avis-card h3 {
+    margin: 0 0 0.75rem;
+    color: var(--couleur-noir);
+    font-size: 1rem;
+}
+
+.avis-card__commentaire {
+    margin: 0;
+    color: var(--couleur-noir);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.avis-card__note {
+    display: flex;
+    gap: 0.1rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 1.1rem;
+}
+
+.avis-card__etoile {
+    color: var(--couleur-noir);
+}
+
+.avis-card__etoile--active {
+    color: #f0c400;
+}
+
+@media (max-width: 900px) {
+    .avis-card {
+        flex-basis: calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (max-width: 560px) {
+    .avis-card {
+        flex-basis: 100%;
+    }
+}
+
 /* STYLE DES CONNEXION INSCRIPTION PAGES */
 
 .auth-page {
