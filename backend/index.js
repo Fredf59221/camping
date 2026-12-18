@@ -8,6 +8,7 @@ import checkToken from './middlewares/auth.middleware.js';
 import isAdmin from './middlewares/admin.middleware.js';
 import reservationRoute from './routes/reservation.route.js';
 import avisRoute from './routes/avis.route.js';
+import activiteRoute from './routes/activite.route.js';
 
 
 // Charge .env 
@@ -20,6 +21,7 @@ app.use("/auth", authRoute);
 app.use("/hebergements", hebergementRoute);
 app.use("/reservations", reservationRoute);
 app.use("/avis", avisRoute);
+app.use("/activites", activiteRoute);
 
 
 app.get('/', (req, res) => {
