@@ -57,6 +57,18 @@ VALUES ('2027-07-10', '2027-07-15', 4, FALSE, NOW(), 550, 2, 1);
 INSERT INTO avis (note, commentaire, date_avis, est_valide, id_reservation)
 VALUES (4, 'sejour agreable', '2027-07-16', TRUE, 1);
 
+-- ACTIVITES
+INSERT INTO activite (nom, prix_personne, description, nb_maxi_participants) 
+VALUES 
+('Escapade nature à vélo', 18, 'Balade guidée de 3 heures sur les chemins autour du camping. Vélos et casques fournis.', 10),
+('Bassin chauffé & solarium', 25, 'Accès à la piscine chauffée et aux transats du solarium pour une demi-journée de détente.', 10),
+('Nuit d''observation céleste', 18, 'Soirée guidée sous les étoiles avec un télescope, pour découvrir les planètes et les constellations.',2),
+('Session Yoga', 20, 'Séance de yoga en plein air, tous niveaux, pour bien commencer la journée au calme.',2),
+('SPA', 25, 'Moment de détente au spa avec jacuzzi, sauna et hammam, pour se ressourcer après une journée nature.',2),
+('Location canoë-kayaks', 18, 'Descente de la rivière en canoë ou en kayak, encadrée par un moniteur, gilets fournis.',5),
+('Initiation au tir à l''arc', 15, 'Initiation au tir à l''arc avec un moniteur, matériel fourni, accessible dès 8 ans.', 5),
+('Sauna', 20, 'Séance de sauna pour se détendre et éliminer la fatigue, serviettes fournies.',2);
+
 
 
 
