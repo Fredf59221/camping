@@ -21,11 +21,20 @@ async function update(id_compte, compte) {
     return result;
     
 }
-
+async function getMotDePasse(id_compte) {
+    const [rows]  = await Db.query("SELECT mot_de_passe FROM compte WHERE id_compte = ?",[id_compte]);
+    return rows[0];
+}
+async function updateMotDePasse(id_compte, hash) {
+    const [result] = await Db.query("UPDATE compte SET mot_de_passe = ? WHERE id_compte = ?",[hash, id_compte]);
+    return [result];
+}
 
 export default {
     insert,
     getByEmail,
     getById,
-    update
+    update,
+    getMotDePasse,
+    updateMotDePasse
 }
