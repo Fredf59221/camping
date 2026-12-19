@@ -16,10 +16,16 @@ async function getById(id_compte) {
     return rows[0];
     
 }
+async function update(id_compte, compte) {
+    const [result] = await Db.query("UPDATE compte SET nom = ?, prenom = ?, email = ?, telephone = ? WHERE id_compte = ?",[compte.nom, compte.prenom, compte.email, compte.telephone, id_compte]);
+    return result;
+    
+}
 
 
 export default {
     insert,
     getByEmail,
-    getById
+    getById,
+    update
 }
