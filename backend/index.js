@@ -9,6 +9,7 @@ import isAdmin from './middlewares/admin.middleware.js';
 import reservationRoute from './routes/reservation.route.js';
 import avisRoute from './routes/avis.route.js';
 import activiteRoute from './routes/activite.route.js';
+import compteRoute from './routes/compte.route.js';
 
 
 // Charge .env 
@@ -22,6 +23,7 @@ app.use("/hebergements", hebergementRoute);
 app.use("/reservations", reservationRoute);
 app.use("/avis", avisRoute);
 app.use("/activites", activiteRoute);
+app.use("/comptes", compteRoute);
 
 
 app.get('/', (req, res) => {

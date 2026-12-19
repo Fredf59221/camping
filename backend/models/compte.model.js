@@ -11,9 +11,15 @@ async function getByEmail(email) {
     return rows[0];
     
 }
+async function getById(id_compte) {
+    const [rows] = await Db.query("SELECT id_compte, nom, prenom, email, role, telephone FROM compte WHERE id_compte = ?", [id_compte]);
+    return rows[0];
+    
+}
 
 
 export default {
     insert,
-    getByEmail
+    getByEmail,
+    getById
 }
