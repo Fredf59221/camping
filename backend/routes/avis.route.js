@@ -43,6 +43,34 @@ const router = express.Router();
  *         description: Avis déjà déposé
  */
 router.post('/', checkToken, avisController.create);
-router .put('/:id/valider',checkToken, isAdmin, avisController.valider);
 
-export default router
+/**
+ * @swagger
+ * /avis/{id}/valider:
+ *   put:
+ *     summary: Valider un avis pour qu'il s'affiche sur le site (admin)
+ *     tags: [Avis]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         example: 2
+ *     responses:
+ *       200:
+ *         description: Avis validé
+ *       401:
+ *         description: Token manquant ou invalide
+ *       403:
+ *         description: Accès réservé aux administrateurs
+ *       404:
+ *         description: Avis introuvable
+ *       500:
+ *         description: Erreur lors de la validation de l'avis
+ */
+router.put('/:id/valider', checkToken, isAdmin, avisController.valider);
+
+export default router;
