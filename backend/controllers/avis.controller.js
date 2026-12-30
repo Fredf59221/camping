@@ -42,11 +42,25 @@ async function valider(req, res) {
 
     
 }
+async function getEnAttente(req, res) {
+    try {
+        const avis = await avisModel.getEnAttente();
+        res.status(200).json(avis);
+        
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({error: "Erreur lors de la récupération des avis en attente"});
+        
+    }
+    
+}
+
 
 
 export default {
     create,
-    valider
+    valider,
+    getEnAttente
 }
 
 

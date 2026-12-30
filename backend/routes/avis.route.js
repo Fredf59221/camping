@@ -72,5 +72,24 @@ router.post('/', checkToken, avisController.create);
  *         description: Erreur lors de la validation de l'avis
  */
 router.put('/:id/valider', checkToken, isAdmin, avisController.valider);
+/**
+ * @swagger
+ * /avis/en-attente:
+ *   get:
+ *     summary: Avis en attente(admin)
+ *     tags: [Avis]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Avis en attente
+ *       401:
+ *         description: Token manquant ou invalide
+ *       403:
+ *         description: Accès réservé aux administrateurs      
+ *       500:
+ *         description: Erreur lors de la récupération des avis en attente
+ */
+router.get('/en-attente', checkToken, isAdmin, avisController.getEnAttente);
 
 export default router;

@@ -25,11 +25,16 @@ async function valider(id_avis) {
         return result;
     
 }
+async function getEnAttente() {
+    const [rows] = (await Db.query("SELECT * FROM avis WHERE est_valide = FALSE"));
+    return rows;   
+}
 
 export default {
     insert,
     getByReservation,
-    valider
+    valider, 
+    getEnAttente
 }
 
 
