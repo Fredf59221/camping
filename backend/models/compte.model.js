@@ -27,7 +27,11 @@ async function getMotDePasse(id_compte) {
 }
 async function updateMotDePasse(id_compte, hash) {
     const [result] = await Db.query("UPDATE compte SET mot_de_passe = ? WHERE id_compte = ?",[hash, id_compte]);
-    return [result];
+    return result;
+}
+async function anonymiser(id_compte) {
+    const [result] = await Db.query("UPDATE compte SET nom = 'Anonyme', prenom = 'Anonyme', email = CONCAT('supprime-', id_compte, '@anonyme.local'), telephone = NULL, mot_de_passe = 'compte supprime', secret_2fa = NULL WHERE id_compte = ?",[id_compte]);
+    return result;
 }
 
 export default {
@@ -36,5 +40,6 @@ export default {
     getById,
     update,
     getMotDePasse,
-    updateMotDePasse
+    updateMotDePasse,
+    anonymiser
 }

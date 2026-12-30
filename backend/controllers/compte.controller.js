@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import compteModel from "../models/compte.model.js";
+import reservationModel from '../models/reservation.model.js';
 
 
 async function getMe(req, res) {
@@ -66,10 +67,32 @@ async function updateMotDePasse(req,res) {
         res.status(500).json({ error: 'Erreur lors de la modification du mot de passe' });
     }
 }
+async function supprimer(req, res) {
+    const id_compte = req.user.id_compte;
+    try {
+        const aVenir = await reservationModel.getAVenir(id_compte);
+        if (aVenir.length > 0) {
+    return res.status(409).json({ error: "Vous avez des réservations à venir : annulez-les avant de supprimer votre compte" });
+}
+    const result = await compteModel.anonymiser(id_compte);
+    if (result.affectedRows === 0) {
+        return res.status(404).json({error: "Compte introuvable"});
+    }
+    res.status(200).json({ message: "Compte supprimé" });
+
+        
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ error: "Erreur lors de la suppression du compte"});
+        
+    }
+    
+}
 
 export default {
     getMe,
     update,
-    updateMotDePasse
+    updateMotDePasse,
+    supprimer
 }
 

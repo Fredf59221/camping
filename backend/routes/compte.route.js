@@ -100,5 +100,27 @@ router.put('/moi', checkToken, compteController.update);
  *         description: Erreur lors de la modification du mot de passe
  */
 router.put('/moi/mot-de-passe', checkToken, compteController.updateMotDePasse);
+/**
+ * @swagger
+ * /comptes/moi:
+ *   delete:
+ *     summary: Supprimer son compte (anonymisation des données personnelles)
+ *     tags: [Comptes]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Compte supprimé (nom, prénom, email, téléphone et mot de passe effacés)
+ *       401:
+ *         description: Token manquant ou invalide
+ *       404:
+ *         description: Compte introuvable
+ *       409:
+ *         description: Le client a des réservations à venir, il doit les annuler d'abord
+ *       500:
+ *         description: Erreur lors de la suppression du compte
+ */
+
+router.delete('/moi', checkToken, compteController.supprimer);
 
 export default router;
