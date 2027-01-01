@@ -79,3 +79,10 @@ UPDATE activite SET image = 'canoe.jpg' WHERE id_activite = 6;
 UPDATE activite SET image = 'tir-arc.jpg' WHERE id_activite = 7;
 UPDATE activite SET image = 'sauna.jpg' WHERE id_activite = 8;
 
+-- FAQ
+
+INSERT INTO faq (question, reponse) 
+VALUES 
+('À quelle heure peut-on arriver ?', 'Les arrivées se font à partir de 15 h, et les départs avant 11 h.'),
+('Les animaux sont ils acceptés?', 'Oui nos amis les animaux sont acceptés'),
+('Le WIFI est il gratuit?', 'Oui, dans certains hébergements. Vérifiez l''indication sur la fiche de chaque hébergement.');

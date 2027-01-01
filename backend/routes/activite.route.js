@@ -15,6 +15,6 @@ const router = express.Router();
  *         description: Erreur serveur
  */
 router.get('/', activiteController.getAll);
-router.get('/', activiteController.getAll);
+
 
 export default router

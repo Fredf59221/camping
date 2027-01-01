@@ -12,6 +12,7 @@ import activiteRoute from './routes/activite.route.js';
 import compteRoute from './routes/compte.route.js';
 import swaggerUi from 'swagger-ui-express';
 import swaggerSpec from './config/swagger.js';
+import faqRoute from './routes/faq.route.js';
 
 
 // Charge .env 
@@ -27,6 +28,7 @@ app.use("/avis", avisRoute);
 app.use("/activites", activiteRoute);
 app.use("/comptes", compteRoute);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/faq", faqRoute);
 
 
 app.get('/', (req, res) => {
