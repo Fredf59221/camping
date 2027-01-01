@@ -91,5 +91,33 @@ router.put('/:id/valider', checkToken, isAdmin, avisController.valider);
  *         description: Erreur lors de la récupération des avis en attente
  */
 router.get('/en-attente', checkToken, isAdmin, avisController.getEnAttente);
+/**
+ * @swagger
+ * /avis/{id}:
+ *   delete:
+ *     summary: Refuser et supprimer un avis en attente (admin)
+ *     tags: [Avis]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         example: 2
+ *     responses:
+ *       200:
+ *         description: Avis refusé et supprimer
+ *       401:
+ *         description: Token manquant ou invalide
+ *       403:
+ *         description: Accès réservé aux administrateurs
+ *       404:
+ *         description: Avis introuvable ou déjà validé
+ *       500:
+ *         description: Erreur lors de la suppression de l'avis
+ */
+router.delete('/:id', checkToken, isAdmin, avisController.supprimer);
 
 export default router;

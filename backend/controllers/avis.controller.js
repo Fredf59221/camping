@@ -54,13 +54,26 @@ async function getEnAttente(req, res) {
     }
     
 }
+async function supprimer(req,res) {
+     const id_avis = req.params.id;
+    try {const result = await avisModel.supprimer(id_avis);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({error: "Avis introuvable ou déjà validé"});
+        }
+        res.status(200).json({message: "Avis refusé et supprimer"});
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({error: "Erreur lors de la suppression de l'avis"});
+    }
+}
 
 
 
 export default {
     create,
     valider,
-    getEnAttente
+    getEnAttente,
+    supprimer
 }
 
 
