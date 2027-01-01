@@ -34,7 +34,7 @@ const router = express.Router();
  *       201:
  *         description: Avis enregistré, en attente de validation
  *       400:
- *         description: Champs manquants ou note invalide
+ *         description: Vous pourrez laisser un avis après votre séjour
  *       401:
  *         description: Token manquant ou invalide
  *       404:

@@ -17,6 +17,9 @@ async function create(req, res) {
         if(!reservation) {
             return res.status(404).json({error: "Aucune réservation trouvée"});
         }
+        if (new Date(reservation.fin_sejour) > new Date()) {
+            return res.status(400).json({error: "Vous pourrez laisser un avis après votre séjour"})
+        }
         const avisExistant = await avisModel.getByReservation(id_reservation);
         if(avisExistant) {
             return res.status(409).json({error: "Avis déjà déposé"});
